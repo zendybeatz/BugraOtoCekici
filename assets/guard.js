@@ -52,7 +52,7 @@
   try {
     fetch(ORIGIN + '/b?vid=' + encodeURIComponent(vid || ''), { mode: 'cors', cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.blocked) showBlock(j.phone); })
+      .then(function (j) { if (j && j.blocked) { showBlock(j.phone); if (gclid) { try { send('blocked'); } catch (e) {} } } })
       .catch(function () {});
   } catch (e) {}
 
